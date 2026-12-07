@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ودّ | Wudd - رعاية أطفال موثوقة بالساعة</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FBF8F3',
+            warm: '#F3ECE2',
+            jade: {
+              DEFAULT: '#265C4B',
+              bright: '#64DFB2',
+              dark: '#193E32',
+              tint: '#E7F3EE'
+            },
+            terracotta: {
+              DEFAULT: '#D96B52',
+              bright: '#F48C79',
+              hover: '#C45941',
+              tint: '#FDECE8'
+            },
+            obsidian: {
+              bg: '#0D1312',
+              card: '#15201E',
+              panel: '#1D2B28',
+              line: '#2B3E3A'
+            },
+            ink: '#1F2423',
+            subtext: '#5E6663'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .glass-nav {
+      background: rgba(251, 248, 243, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .glass-nav {
+      background: rgba(13, 19, 18, 0.88);
+    }
+    .card-shadow {
+      box-shadow: 0 12px 32px -6px rgba(38, 92, 75, 0.08);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 20px 38px -8px rgba(217, 107, 82, 0.14);
+    }
+    .dark .card-shadow {
+      box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.42);
+    }
+    .dark .card-shadow:hover {
+      box-shadow: 0 20px 38px -8px rgba(100, 223, 178, 0.12);
+    }
+    input[type="range"] {
+      accent-color: #D96B52;
+    }
+    .dark input[type="range"] {
+      accent-color: #64DFB2;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink dark:bg-obsidian-bg dark:text-stone-100 antialiased selection:bg-jade-tint selection:text-jade">
+
+  <!-- الشريط العلوي (Navbar) -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-stone-200/75 dark:border-obsidian-line transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- الشعار -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-jade to-jade-dark dark:from-jade-bright dark:to-emerald-400 text-white dark:text-obsidian-bg flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold text-jade dark:text-jade-bright tracking-tight">ودّ</span>
+          <span class="text-sm font-bold text-terracotta dark:text-terracotta-bright mr-1">Wudd</span>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-ink/80 dark:text-stone-300">
+        <a href="#why-wudd" class="hover:text-terracotta dark:hover:text-terracotta-bright transition-colors">لماذا ودّ؟</a>
+        <a href="#sitters" class="hover:text-terracotta dark:hover:text-terracotta-bright transition-colors">تصفحي المربيات</a>
+        <a href="#audience" class="hover:text-terracotta dark:hover:text-terracotta-bright transition-colors">لمن صُمم؟</a>
+        <a href="#features" class="hover:text-terracotta dark:hover:text-terracotta-bright transition-colors">المزايا والأمان</a>
+      </nav>
+
+      <!-- أزرار الإجراء + زر تبديل الوضع الليلي/النهاري -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="toggleTheme()" aria-label="تبديل المظهر" title="تبديل الوضع الليلي / النهاري" class="w-10 h-10 rounded-xl bg-warm dark:bg-obsidian-panel text-ink dark:text-amber-300 border border-stone-200/80 dark:border-obsidian-line flex items-center justify-center hover:scale-105 transition-all">
+          <i data-lucide="moon" id="themeIconMoon" class="w-5 h-5 block dark:hidden"></i>
+          <i data-lucide="sun" id="themeIconSun" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+
+        <button onclick="openJoinModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-jade dark:text-jade-bright bg-jade-tint dark:bg-jade-bright/15 hover:opacity-90 transition-all">
+          انضمي كمربية
+        </button>
+
+        <a href="#sitters" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-terracotta hover:bg-terracotta-hover dark:bg-terracotta-bright dark:text-obsidian-bg shadow-sm transition-all">
+          <span>احجزي الآن</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي (Hero Section) -->
+  <section class="pt-32 pb-20 lg:pt-36 lg:pb-24 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- النص الرئيسي -->
+        <div class="lg:col-span-6 space-y-6 text-right">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright text-xs sm:text-sm font-bold border border-jade/15 dark:border-jade-bright/25">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>منصة معتمدة للتحقق من الهوية وشهادات الإسعافات الأولية</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-ink dark:text-white leading-[1.22]">
+            رعاية أطفال موثوقة <span class="text-terracotta dark:text-terracotta-bright">بالساعة</span>، وقتما تحتاجينها تماماً
+          </h1>
+
+          <p class="text-base sm:text-lg text-subtext dark:text-stone-300 leading-relaxed">
+            ودّ يربطكِ بمربيات مؤهلات ومفحوصات بدقة لعدة ساعات خلال اليوم—سواء كنتِ في العمل، أو تنجزين مهامكِ العاجلة، أو تحتاجين إلى قسط من الراحة، وبأسعار شفافة تناسب ميزانيتكِ دون عقود طويلة.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#sitters" class="px-6 py-3.5 rounded-2xl bg-jade hover:bg-jade-dark dark:bg-jade-bright dark:hover:bg-emerald-400 text-white dark:text-obsidian-bg font-bold text-sm sm:text-base shadow-lg shadow-jade/20 transition-all flex items-center gap-2">
+              <i data-lucide="search" class="w-5 h-5"></i>
+              <span>ابحثي عن مربية مناسبة</span>
+            </a>
+            <button onclick="openJoinModal()" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-obsidian-card hover:bg-warm dark:hover:bg-obsidian-panel text-ink dark:text-stone-100 border border-stone-200 dark:border-obsidian-line font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-terracotta dark:text-terracotta-bright"></i>
+              <span>تقديم طلب كمربية</span>
+            </button>
+          </div>
+
+          <!-- إحصائيات سريعة -->
+          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-stone-200/80 dark:border-obsidian-line">
+            <div>
+              <p class="text-2xl font-extrabold text-jade dark:text-jade-bright">100%</p>
+              <p class="text-xs text-subtext dark:text-stone-400 font-semibold">تحقق من الهوية والمؤهلات</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-terracotta dark:text-terracotta-bright">1 - 8</p>
+              <p class="text-xs text-subtext dark:text-stone-400 font-semibold">ساعات حجز مرنة يومياً</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-jade dark:text-jade-bright">4.9/5</p>
+              <p class="text-xs text-subtext dark:text-stone-400 font-semibold">متوسط تقييم الأمهات</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الصورة التوضيحية + حاسبة الحجز السريع -->
+        <div class="lg:col-span-6 relative space-y-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-obsidian-card group">
+            <img 
+              src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1000&q=80" 
+              alt="رعاية أطفال دافئة وآمنة" 
+              class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end p-6">
+              <div class="flex items-center justify-between w-full text-white">
+                <div>
+                  <span class="px-2.5 py-1 rounded-lg bg-terracotta/90 text-[11px] font-bold">رعاية آمنة وممتعة</span>
+                  <p class="text-sm font-bold mt-1.5">أنشطة تعليمية ورعاية حنونة في منزلكِ</p>
+                </div>
+                <div class="hidden sm:flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl text-xs font-bold">
+                  <i data-lucide="heart" class="w-4 h-4 text-terracotta-bright fill-terracotta-bright"></i>
+                  <span>+500 عائلة سعيدة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-obsidian-card rounded-3xl p-6 card-shadow border border-stone-100 dark:border-obsidian-line relative z-10 transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold text-terracotta dark:text-terracotta-bright">حاسبة الحجز السريع</span>
+                <h3 class="text-lg font-extrabold text-ink dark:text-white">احسبي تكلفة رعاية طفلكِ فوراً</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-terracotta-tint dark:bg-terracotta-bright/15 text-terracotta dark:text-terracotta-bright flex items-center justify-center">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                  <span class="dark:text-stone-300">عدد الساعات المطلوبة:</span>
+                  <span class="text-jade dark:text-jade-bright text-base" id="heroHoursDisplay">3 ساعات</span>
+                </div>
+                <input type="range" id="heroHoursRange" min="1" max="8" value="3" class="w-full h-2 bg-warm dark:bg-obsidian-panel rounded-lg cursor-pointer" oninput="updateHeroCalc()">
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-ivory dark:bg-obsidian-panel border border-stone-200/60 dark:border-obsidian-line flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs text-subtext dark:text-stone-400">
+                  التكلفة التقديرية (بمعدل 6 دنانير/ساعة):
+                </div>
+                <div class="text-xl font-extrabold text-terracotta dark:text-terracotta-bright" id="heroTotalDisplay">18 دينار</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المشكلة والحل (Problem vs Solution) -->
+  <section id="why-wudd" class="py-20 bg-white dark:bg-obsidian-card/60 border-y border-stone-200/60 dark:border-obsidian-line transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-sm font-bold text-terracotta dark:text-terracotta-bright">لماذا ابتكرنا تطبيق ودّ؟</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink dark:text-white">وداعاً لقلق البحث عن مربية موثوقة</h2>
+        <p class="text-subtext dark:text-stone-400">صممنا منصة تعالج التحديات الحقيقية التي تواجه الأمهات يومياً عند الحاجة إلى رعاية مؤقتة.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-3xl bg-ivory dark:bg-obsidian-card border border-stone-200/80 dark:border-obsidian-line space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-100/80 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-sm font-bold">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            <span>التحديات في الطرق التقليدية</span>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✕</span>
+              <div>
+                <h4 class="font-bold text-ink dark:text-stone-100">صعوبة التحقق من الموثوقية</h4>
+                <p class="text-sm text-subtext dark:text-stone-400">الاعتماد على الإعلانات العشوائية أو التوصيات دون ضمان خلفية المربية أو سجلها.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✕</span>
+              <div>
+                <h4 class="font-bold text-ink dark:text-stone-100">عقود جامدة والتزامات طويلة</h4>
+                <p class="text-sm text-subtext dark:text-stone-400">الحضانات والخدمات التقليدية تفرض اشتراكات شهرية أو دواماً كاملاً لا يناسب الحاجات الطارئة.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✕</span>
+              <div>
+                <h4 class="font-bold text-ink dark:text-stone-100">غموض المؤهلات والأسعار</h4>
+                <p class="text-sm text-subtext dark:text-stone-400">غياب المعلومات المؤكدة حول مهارات الإسعافات الأولية وتفاوت الأسعار غير الواضح.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-jade to-jade-dark dark:from-[#16382E] dark:to-[#0F241E] text-white space-y-5 shadow-xl shadow-jade/15 border border-transparent dark:border-jade-bright/20">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/15 text-white text-sm font-bold">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>الحل الذكي مع منصة ودّ</span>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-terracotta dark:bg-terracotta-bright text-white dark:text-obsidian-bg flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <div>
+                <h4 class="font-bold text-white">فحص مسبق للهوية والشهادات</h4>
+                <p class="text-sm text-white/85">لا يُفعّل أي حساب مربية إلا بعد تدقيق الهوية الشخصية والخبرات وشهادات الإسعافات الأولية.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-terracotta dark:bg-terracotta-bright text-white dark:text-obsidian-bg flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <div>
+                <h4 class="font-bold text-white">حجز مرن بالساعة وتسعير واضح</h4>
+                <p class="text-sm text-white/85">اختاري التاريخ وعدد الساعات بدقة مع احتساب فوري للتكلفة قبل تأكيد الطلب.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-terracotta dark:bg-terracotta-bright text-white dark:text-obsidian-bg flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <div>
+                <h4 class="font-bold text-white">تواصل مباشر وتقييمات حقيقية</h4>
+                <p class="text-sm text-white/85">دردشة داخل التطبيق لمشاركة تعليمات العناية وتلقي التحديثات طوال الجلسة.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم استكشاف المربيات التفاعلي (Sitter Explorer) -->
+  <section id="sitters" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-sm font-bold text-jade dark:text-jade-bright">نخبة من المربيات المعتمدات</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink dark:text-white mt-1">اختاري المربية الأنسب لطفلكِ</h2>
+        </div>
+        <p class="text-sm text-subtext dark:text-stone-400 max-w-md">استخدمي فلاتر البحث لتصفية المربيات حسب الميزانية، عمر الطفل، أو الشهادات والخدمات الإضافية.</p>
+      </div>
+
+      <!-- شريط الفلاتر -->
+      <div class="bg-white dark:bg-obsidian-card p-6 rounded-3xl card-shadow border border-stone-100 dark:border-obsidian-line mb-10 transition-colors">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+          
+          <div>
+            <label class="block text-xs font-bold text-subtext dark:text-stone-300 mb-2">
+              الحد الأقصى للسعر: <span id="priceFilterVal" class="text-terracotta dark:text-terracotta-bright text-sm">10 دنانير/ساعة</span>
+            </label>
+            <input type="range" id="priceFilter" min="4" max="12" value="10" class="w-full h-2 bg-warm dark:bg-obsidian-panel rounded-lg cursor-pointer" oninput="filterSitters()">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-subtext dark:text-stone-300 mb-2">الفئة العمرية للطفل</label>
+            <select id="ageFilter" onchange="filterSitters()" class="w-full px-4 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm font-semibold dark:text-stone-100 focus:outline-none focus:border-jade">
+              <option value="all">جميع الأعمار</option>
+              <option value="infant">رضّع (0 - 2 سنة)</option>
+              <option value="toddler">أطفال صغار (3 - 5 سنوات)</option>
+              <option value="school">سن المدرسة (6+ سنوات)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-subtext dark:text-stone-300 mb-2">الشهادات والخدمات الإضافية</label>
+            <select id="skillFilter" onchange="filterSitters()" class="w-full px-4 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm font-semibold dark:text-stone-100 focus:outline-none focus:border-jade">
+              <option value="all">الكل</option>
+              <option value="firstaid">شهادة إسعافات أولية</option>
+              <option value="homework">مساعدة في الواجبات</option>
+              <option value="meals">تحضير وجبات صحية</option>
+            </select>
+          </div>
+
+          <div>
+            <button onclick="resetFilters()" class="w-full py-2.5 px-4 rounded-xl bg-warm dark:bg-obsidian-panel hover:bg-stone-200/80 dark:hover:bg-obsidian-line text-ink dark:text-stone-200 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>إعادة ضبط الفلاتر</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات المربيات -->
+      <div id="sittersGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- قسم الفئات المستهدفة مع صور توضيحية (Target Audience) -->
+  <section id="audience" class="py-20 bg-warm/75 dark:bg-obsidian-card/50 border-y border-stone-200/60 dark:border-obsidian-line transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-sm font-bold text-terracotta dark:text-terracotta-bright">مجتمع متكامل</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink dark:text-white mt-1">لمن صُمم تطبيق ودّ؟</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-obsidian-card rounded-3xl overflow-hidden card-shadow border border-stone-100 dark:border-obsidian-line flex flex-col">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="الأمهات العاملات" class="w-full h-48 object-cover">
+          <div class="p-7 space-y-3 flex-1">
+            <div class="w-11 h-11 rounded-xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright flex items-center justify-center">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink dark:text-white">الأمهات العاملات</h3>
+            <p class="text-sm text-subtext dark:text-stone-400 leading-relaxed">
+              رعاية أطفال موثوقة ومرنة أثناء مناوبات العمل أو عند تعارض جداول العمل مع ساعات الحضانة المعتادة.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-obsidian-card rounded-3xl overflow-hidden card-shadow border border-stone-100 dark:border-obsidian-line flex flex-col">
+          <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80" alt="الأمهات ربات المنازل" class="w-full h-48 object-cover">
+          <div class="p-7 space-y-3 flex-1">
+            <div class="w-11 h-11 rounded-xl bg-terracotta-tint dark:bg-terracotta-bright/15 text-terracotta dark:text-terracotta-bright flex items-center justify-center">
+              <i data-lucide="coffee" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink dark:text-white">الأمهات ربات المنازل والمشغولات</h3>
+            <p class="text-sm text-subtext dark:text-stone-400 leading-relaxed">
+              مساعدة موثوقة لعدة ساعات لإنجاز المهام اليومية، أو الذهاب للمواعيد الطبية، أو أخذ قسط مستحق من الراحة.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-obsidian-card rounded-3xl overflow-hidden card-shadow border border-stone-100 dark:border-obsidian-line flex flex-col">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80" alt="المربيات المؤهلات" class="w-full h-48 object-cover">
+          <div class="p-7 space-y-3 flex-1">
+            <div class="w-11 h-11 rounded-xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink dark:text-white">المربيات المؤهلات</h3>
+            <p class="text-sm text-subtext dark:text-stone-400 leading-relaxed">
+              فرص عمل مرنة بالساعة لخريجات الطفولة المبكرة، وطالبات التمريض، والمربيات ذوات الخبرة لزيادة دخلهن بأمان.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المزايا الرئيسية (Key Features) -->
+  <section id="features" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-sm font-bold text-jade dark:text-jade-bright">تجربة متكاملة وآمنة</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink dark:text-white mt-1">أهم مزايا منصة ودّ</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright shrink-0"><i data-lucide="calendar-clock" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">حجز بالساعة وتكلفة فورية</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">حددي اليوم، وقت البدء، وعدد الساعات مع حساب تلقائي للمبلغ الإجمالي.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-terracotta-tint dark:bg-terracotta-bright/15 text-terracotta dark:text-terracotta-bright shrink-0"><i data-lucide="award" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">ملفات تعريفية موثقة</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">اطّلعي على سنوات الخبرة، المؤهل العلمي، وشهادات الإسعافات الأولية المعتمدة.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright shrink-0"><i data-lucide="sliders-horizontal" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">فلاتر بحث ومقارنة دقيقة</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">ابحثي حسب السعر، الموقع، التقييمات، والخدمات الإضافية كالواجبات والوجبات.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-terracotta-tint dark:bg-terracotta-bright/15 text-terracotta dark:text-terracotta-bright shrink-0"><i data-lucide="message-circle" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">دردشة وتنبيهات داخل التطبيق</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">تواصلي مباشرة مع المربية لمشاركة تعليمات الطفل واستلام تحديثات الجلسة.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright shrink-0"><i data-lucide="star" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">تقييمات ومراجعات موثوقة</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">تقييم شفاف من الأمهات بعد كل جلسة لضمان أعلى جودة رعاية مستمرة.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-card border border-stone-200/70 dark:border-obsidian-line flex items-start gap-4 transition-colors">
+          <div class="p-3 rounded-xl bg-terracotta-tint dark:bg-terracotta-bright/15 text-terracotta dark:text-terracotta-bright shrink-0"><i data-lucide="shield" class="w-6 h-6"></i></div>
+          <div>
+            <h4 class="font-bold text-ink dark:text-white mb-1">بيئة آمنة للطرفين</h4>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">تحقق صارم من الهويات لضمان راحة بال الأم وأمان بيئة العمل للمربية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-ink dark:bg-[#080C0B] text-white pt-16 pb-10 border-t border-transparent dark:border-obsidian-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl font-extrabold text-white">ودّ</span>
+            <span class="text-sm font-bold text-terracotta-bright">Wudd</span>
+          </div>
+          <p class="text-sm text-stone-400 max-w-md">
+            منصة رعاية أطفال مرنة بالساعة تربط الأمهات بمربيات مؤهلات وموثوقات بكل أمان وشفافية.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-xs text-stone-300 space-y-1.5">
+          <p class="font-bold text-terracotta-bright">مقترح مشروع تطبيق جوال (Mobile Application Project Proposal)</p>
+          <p>إعداد الطالبة: <span class="text-white font-semibold">لارا عرايدة (Lara Araydeh)</span></p>
+          <p>تصميم الويب: <span class="text-white font-semibold">منار الخطيب (Manar Al-Khateeb)</span></p>
+          <p>إشراف: <span class="text-white font-semibold">د. محمد الشقاق (Dr. Mohammad Al-Shoqah)</span></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-400 gap-4">
+        <p>© 2026 منصة ودّ (Wudd). جميع الحقوق محفوظة.</p>
+        <div class="flex gap-6">
+          <a href="#why-wudd" class="hover:text-white">عن المشروع</a>
+          <a href="#sitters" class="hover:text-white">المربيات</a>
+          <button onclick="openJoinModal()" class="hover:text-white">انضمي كمربية</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة الحجز وتفاصيل المربية (Booking Modal) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-obsidian-card rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8 border border-stone-100 dark:border-obsidian-line">
+      <button onclick="closeBookingModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-warm dark:bg-obsidian-panel hover:bg-stone-200 dark:hover:bg-obsidian-line flex items-center justify-center text-ink dark:text-stone-200">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="bookingFormContent">
+        <div class="flex items-center gap-4 pb-5 border-b border-stone-200 dark:border-obsidian-line">
+          <img id="modalPhoto" src="" alt="" class="w-16 h-16 rounded-2xl object-cover border-2 border-jade-tint dark:border-jade-bright/40 shrink-0">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="modalName" class="text-xl font-extrabold text-ink dark:text-white"></h3>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright text-xs font-bold">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> موثقة
+              </span>
+            </div>
+            <p id="modalEdu" class="text-xs text-subtext dark:text-stone-400 mt-0.5"></p>
+            <p id="modalRateText" class="text-sm font-bold text-terracotta dark:text-terracotta-bright mt-1"></p>
+          </div>
+        </div>
+
+        <div class="py-5 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-ink dark:text-stone-300 mb-1.5">تاريخ الجلسة</label>
+              <input type="date" id="bookingDate" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm font-semibold dark:text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink dark:text-stone-300 mb-1.5">وقت البدء</label>
+              <input type="time" id="bookingTime" value="16:00" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm font-semibold dark:text-white">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="dark:text-stone-300">عدد الساعات المطلوبة:</span>
+              <span id="modalHoursLabel" class="text-jade dark:text-jade-bright text-sm">3 ساعات</span>
+            </div>
+            <input type="range" id="modalHoursRange" min="1" max="8" value="3" class="w-full h-2 bg-warm dark:bg-obsidian-panel rounded-lg cursor-pointer" oninput="updateModalTotal()">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink dark:text-stone-300 mb-1.5">تعليمات خاصة حول الطفل (اختياري)</label>
+            <textarea id="bookingNotes" rows="2" placeholder="مثال: موعد الوجبة الخفيفة، حساسية معينة، أو المساعدة في واجب القراءة..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm dark:text-white"></textarea>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-jade-tint/80 dark:bg-jade-bright/15 flex items-center justify-between">
+            <span class="text-sm font-bold text-ink dark:text-stone-200">إجمالي تكلفة الحجز:</span>
+            <span id="modalTotalCost" class="text-2xl font-extrabold text-jade dark:text-jade-bright">18 دينار</span>
+          </div>
+        </div>
+
+        <button onclick="confirmBooking()" class="w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-hover dark:bg-terracotta-bright dark:text-obsidian-bg text-white font-bold text-base shadow-md transition-colors">
+          تأكيد الحجز وفتح المحادثة
+        </button>
+      </div>
+
+      <div id="bookingSuccessContent" class="hidden space-y-5">
+        <div class="text-center space-y-2 pt-2">
+          <div class="w-14 h-14 rounded-full bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-xl font-extrabold text-ink dark:text-white">تم إرسال طلب الحجز بنجاح!</h3>
+          <p id="bookingSummaryText" class="text-xs text-subtext dark:text-stone-400"></p>
+        </div>
+
+        <div class="bg-ivory dark:bg-obsidian-panel rounded-2xl p-4 border border-stone-200 dark:border-obsidian-line space-y-3">
+          <div class="flex items-center justify-between border-b border-stone-200 dark:border-obsidian-line pb-2">
+            <span class="text-xs font-bold text-jade dark:text-jade-bright flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              محادثة مباشرة مع <span id="chatSitterName"></span>
+            </span>
+            <span class="text-[11px] text-subtext dark:text-stone-400">متصلة الآن</span>
+          </div>
+
+          <div id="chatMessages" class="space-y-2.5 max-h-44 overflow-y-auto text-xs p-1">
+            <div class="bg-white dark:bg-obsidian-card dark:text-stone-200 p-3 rounded-2xl rounded-tr-none border border-stone-100 dark:border-obsidian-line max-w-[85%]">
+              أهلاً بكِ! وصلني تفاصيل حجزكِ وسأكون سعيدة برعاية طفلكِ في الموعد المحدد. هل هناك أي ملاحظات إضافية؟
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <input type="text" id="chatInput" placeholder="اكتبي رسالتكِ للمربية..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-obsidian-card border border-stone-200 dark:border-obsidian-line text-xs dark:text-white focus:outline-none focus:border-jade" onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()" class="px-4 py-2 rounded-xl bg-jade dark:bg-jade-bright text-white dark:text-obsidian-bg text-xs font-bold">إرسال</button>
+          </div>
+        </div>
+
+        <button onclick="closeBookingModal()" class="w-full py-3 rounded-xl bg-warm dark:bg-obsidian-panel hover:bg-stone-200 text-ink dark:text-stone-200 font-bold text-sm">
+          العودة إلى الرئيسية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة انضمام مربية جديدة (Join Sitter Modal) -->
+  <div id="joinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-card rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-stone-100 dark:border-obsidian-line">
+      <button onclick="closeJoinModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-warm dark:bg-obsidian-panel hover:bg-stone-200 flex items-center justify-center text-ink dark:text-stone-200">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="joinFormBox" class="space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright flex items-center justify-center">
+          <i data-lucide="user-plus" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-ink dark:text-white">انضمي كمربية معتمدة في ودّ</h3>
+        <p class="text-xs text-subtext dark:text-stone-400">اربحـي دخلاً إضافياً مرناً بالساعة. يتم مراجعة الهوية والمؤهلات قبل تفعيل الحساب.</p>
+
+        <form onsubmit="submitJoinForm(event)" class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs font-bold mb-1 dark:text-stone-300">الاسم الكامل</label>
+            <input type="text" required placeholder="مثال: سارة محمود" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm dark:text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1 dark:text-stone-300">التخصص أو الخلفية التعليمية</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm dark:text-white">
+              <option>خريجة تربية طفل / طفولة مبكرة</option>
+              <option>طالبة / خريجة تمريض</option>
+              <option>مربية أطفال ذات خبرة سابقة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1 dark:text-stone-300">رقم الهاتف للتواصل والتحقق</label>
+            <input type="tel" required placeholder="07XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory dark:bg-obsidian-panel border border-stone-200 dark:border-obsidian-line text-sm dark:text-white">
+          </div>
+          <label class="flex items-center gap-2 text-xs text-subtext dark:text-stone-400 pt-1">
+            <input type="checkbox" required class="accent-terracotta">
+            <span>أوافق على تقديم إثبات الهوية وشهادات التدريب للتحقق.</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-jade hover:bg-jade-dark dark:bg-jade-bright text-white dark:text-obsidian-bg font-bold text-sm mt-2">
+            إرسال طلب الانضمام
+          </button>
+        </form>
+      </div>
+
+      <div id="joinSuccessBox" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-jade-tint dark:bg-jade-bright/15 text-jade dark:text-jade-bright flex items-center justify-center mx-auto">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h4 class="text-lg font-extrabold text-ink dark:text-white">تم استلام طلبكِ بنجاح!</h4>
+        <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed">سيتواصل معكِ فريق التحقق في منصة ودّ خلال 24 ساعة لاستكمال تدقيق الهوية والشهادات وتفعيل حسابكِ.</p>
+        <button onclick="closeJoinModal()" class="px-6 py-2.5 rounded-xl bg-jade dark:bg-jade-bright text-white dark:text-obsidian-bg text-xs font-bold">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function initTheme() {
+      const savedTheme = localStorage.getItem('wudd-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('wudd-theme', isDark ? 'dark' : 'light');
+      lucide.createIcons();
+    }
+
+    initTheme();
+
+    const sittersData = [
+      {
+        id: 1,
+        name: "سارة الخطيب",
+        photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80",
+        education: "بكالوريوس تربية طفل • خبرة 4 سنوات",
+        rate: 6,
+        rating: 4.9,
+        reviews: 38,
+        location: "عمّان - عبدون",
+        ageGroup: "toddler",
+        ageLabel: "3 - 5 سنوات",
+        skills: ["firstaid", "meals"],
+        badges: ["إسعافات أولية معتمدة", "تحضير وجبات صحية"],
+        bio: "متخصصة في الأنشطة التعليمية التفاعلية للأطفال وتنمية مهارات النطق والتركيز بعيداً عن الشاشات."
+      },
+      {
+        id: 2,
+        name: "نور الهدى سالم",
+        photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80",
+        education: "طالبة تمريض سنة رابعة • خبرة 3 سنوات",
+        rate: 7,
+        rating: 5.0,
+        reviews: 29,
+        location: "عمّان - خلدا",
+        ageGroup: "infant",
+        ageLabel: "رضّع (0 - 2 سنة)",
+        skills: ["firstaid"],
+        badges: ["إسعافات أولية للرضّع", "رعاية حديثي الولادة"],
+        bio: "خبرة واسعة في العناية بالرضّع وتنظيم مواعيد النوم والرضاعة مع تدريب طبي متقدم في الإسعافات الأولية."
+      },
+      {
+        id: 3,
+        name: "دانا العلي",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+        education: "دبلوم طفولة مبكرة • خبرة 5 سنوات",
+        rate: 5,
+        rating: 4.8,
+        reviews: 44,
+        location: "عمّان - الجبيهة",
+        ageGroup: "school",
+        ageLabel: "سن المدرسة (6+ سنوات)",
+        skills: ["homework", "meals"],
+        badges: ["مساعدة في الواجبات", "تحضير وجبات"],
+        bio: "أساعد الأطفال في إنجاز واجباتهم المدرسية بأسلوب ممتع ومبسط مع تنظيم وقت اللعب والقراءة."
+      },
+      {
+        id: 4,
+        name: "رنا محمود",
+        photo: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=300&q=80",
+        education: "مربية معتمدة • خبرة 6 سنوات",
+        rate: 8,
+        rating: 4.9,
+        reviews: 51,
+        location: "عمّان - دابوق",
+        ageGroup: "infant",
+        ageLabel: "رضّع وأطفال صغار",
+        skills: ["firstaid", "meals", "homework"],
+        badges: ["إسعافات أولية", "مساعدة في الواجبات", "تحضير وجبات"],
+        bio: "رعاية شاملة وهادئة للأطفال بمختلف الأعمار مع التزام تام بتعليمات الأم وتقديم تقارير دورية أثناء الجلسة."
+      },
+      {
+        id: 5,
+        name: "لينا حداد",
+        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
+        education: "بكالوريوس علم نفس تربوي • خبرة سنتان",
+        rate: 5,
+        rating: 4.7,
+        reviews: 19,
+        location: "عمّان - الشميساني",
+        ageGroup: "toddler",
+        ageLabel: "3 - 5 سنوات",
+        skills: ["homework"],
+        badges: ["أنشطة إبداعية", "مساعدة في الواجبات"],
+        bio: "أركز على الألعاب الذهنية والرسم والقصص لبناء بيئة آمنة ومحببة للطفل خلال غياب الأم."
+      },
+      {
+        id: 6,
+        name: "مريم الزعبي",
+        photo: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80",
+        education: "خريجة تمريض • خبرة 4 سنوات",
+        rate: 9,
+        rating: 5.0,
+        reviews: 33,
+        location: "عمّان - الصويفية",
+        ageGroup: "infant",
+        ageLabel: "رضّع (0 - 2 سنة)",
+        skills: ["firstaid", "meals"],
+        badges: ["إسعافات أولية متقدمة", "تحضير وجبات للأطفال"],
+        bio: "رعاية دقيقة وموثوقة للرضّع والأطفال الذين يحتاجون اهتماماً خاصاً مع شهادة إنعاش قلبي رئوي معتمدة."
+      }
+    ];
+
+    let selectedSitter = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderSitters(sittersData);
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDate').value = today;
+    });
+
+    function updateHeroCalc() {
+      const hours = document.getElementById('heroHoursRange').value;
+      document.getElementById('heroHoursDisplay').textContent = hours + (hours == 1 ? ' ساعة' : hours == 2 ? ' ساعتان' : ' ساعات');
+      document.getElementById('heroTotalDisplay').textContent = (hours * 6) + ' دينار';
+    }
+
+    function renderSitters(list) {
+      const grid = document.getElementById('sittersGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-obsidian-card rounded-3xl border border-stone-200 dark:border-obsidian-line">
+            <p class="text-lg font-bold text-ink dark:text-white">لا توجد مربيات مطابقة لمعايير البحث الحالية</p>
+            <p class="text-sm text-subtext dark:text-stone-400 mt-1">جرّبي رفع الحد الأقصى للسعر أو إعادة ضبط الفلاتر.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(sitter => `
+        <div class="bg-white dark:bg-obsidian-card rounded-3xl p-6 card-shadow border border-stone-100 dark:border-obsidian-line flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3.5">
+                <img src="${sitter.photo}" alt="${sitter.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-jade-tint dark:border-jade-bright/40 shrink-0">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="font-extrabold text-lg text-ink dark:text-white">${sitter.name}</h3>
+                    <i data-lucide="badge-check" class="w-4 h-4 text-jade dark:text-jade-bright" title="هوية ومؤهلات موثقة"></i>
+                  </div>
+                  <p class="text-xs text-subtext dark:text-stone-400">${sitter.location}</p>
+                </div>
+              </div>
+              <div class="text-left">
+                <span class="text-xl font-extrabold text-terracotta dark:text-terracotta-bright">${sitter.rate}</span>
+                <span class="text-xs font-bold text-subtext dark:text-stone-400 block">دينار/ساعة</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-xs font-bold mb-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+                ★ ${sitter.rating} (${sitter.reviews} تقييم)
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-ivory dark:bg-obsidian-panel text-ink dark:text-stone-200">
+                ${sitter.ageLabel}
+              </span>
+            </div>
+
+            <p class="text-xs font-bold text-jade dark:text-jade-bright mb-2">${sitter.education}</p>
+            <p class="text-xs text-subtext dark:text-stone-400 leading-relaxed mb-4">${sitter.bio}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${sitter.badges.map(badge => `
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-jade-tint/85 dark:bg-jade-bright/15 text-jade dark:text-jade-bright">
+                  ✓ ${badge}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <button onclick="openBookingModal(${sitter.id})" class="w-full py-3 rounded-xl bg-jade hover:bg-jade-dark dark:bg-jade-bright dark:hover:bg-emerald-400 text-white dark:text-obsidian-bg font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>عرض الملف والحجز</span>
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterSitters() {
+      const maxPrice = parseInt(document.getElementById('priceFilter').value);
+      const ageVal = document.getElementById('ageFilter').value;
+      const skillVal = document.getElementById('skillFilter').value;
+
+      document.getElementById('priceFilterVal').textContent = maxPrice + ' دنانير/ساعة';
+
+      const filtered = sittersData.filter(s => {
+        const matchPrice = s.rate <= maxPrice;
+        const matchAge = ageVal === 'all' || s.ageGroup === ageVal;
+        const matchSkill = skillVal === 'all' || s.skills.includes(skillVal);
+        return matchPrice && matchAge && matchSkill;
+      });
+
+      renderSitters(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('priceFilter').value = 10;
+      document.getElementById('ageFilter').value = 'all';
+      document.getElementById('skillFilter').value = 'all';
+      filterSitters();
+    }
+
+    function openBookingModal(id) {
+      selectedSitter = sittersData.find(s => s.id === id);
+      if (!selectedSitter) return;
+
+      document.getElementById('bookingFormContent').classList.remove('hidden');
+      document.getElementById('bookingSuccessContent').classList.add('hidden');
+
+      document.getElementById('modalPhoto').src = selectedSitter.photo;
+      document.getElementById('modalName').textContent = selectedSitter.name;
+      document.getElementById('modalEdu').textContent = selectedSitter.education;
+      document.getElementById('modalRateText').textContent = `السعر: ${selectedSitter.rate} دنانير / ساعة`;
+
+      document.getElementById('modalHoursRange').value = 3;
+      updateModalTotal();
+
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalTotal() {
+      if (!selectedSitter) return;
+      const hours = document.getElementById('modalHoursRange').value;
+      document.getElementById('modalHoursLabel').textContent = hours + (hours == 1 ? ' ساعة' : hours == 2 ? ' ساعتان' : ' ساعات');
+      document.getElementById('modalTotalCost').textContent = (hours * selectedSitter.rate) + ' دينار';
+    }
+
+    function confirmBooking() {
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('bookingTime').value;
+      const hours = document.getElementById('modalHoursRange').value;
+      const total = hours * selectedSitter.rate;
+
+      document.getElementById('bookingSummaryText').textContent = 
+        `تم حجز ${selectedSitter.name} بتاريخ ${date} الساعة ${time} لمدة ${hours} ساعات (الإجمالي: ${total} دينار).`;
+      document.getElementById('chatSitterName').textContent = selectedSitter.name;
+
+      document.getElementById('bookingFormContent').classList.add('hidden');
+      document.getElementById('bookingSuccessContent').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatBox = document.getElementById('chatMessages');
+      chatBox.innerHTML += `
+        <div class="bg-jade dark:bg-jade-bright text-white dark:text-obsidian-bg p-3 rounded-2xl rounded-tl-none max-w-[85%] mr-auto font-medium">
+          ${text}
+        </div>
+      `;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      setTimeout(() => {
+        chatBox.innerHTML += `
+          <div class="bg-white dark:bg-obsidian-card dark:text-stone-200 p-3 rounded-2xl rounded-tr-none border border-stone-100 dark:border-obsidian-line max-w-[85%]">
+            تم استلام ملاحظتكِ بكل سرور، أراكِ في الموعد المحدد!
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 700);
+    }
+
+    function openJoinModal() {
+      document.getElementById('joinFormBox').classList.remove('hidden');
+      document.getElementById('joinSuccessBox').classList.add('hidden');
+      const modal = document.getElementById('joinModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeJoinModal() {
+      const modal = document.getElementById('joinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitJoinForm(e) {
+      e.preventDefault();
+      document.getElementById('joinFormBox').classList.add('hidden');
+      document.getElementById('joinSuccessBox').classList.remove('hidden');
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
